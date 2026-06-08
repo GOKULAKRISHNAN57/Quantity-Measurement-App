@@ -4,59 +4,123 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class Qunatity_Measurement_AppTest {
+import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+class QuantityMeasurementAppTest {
 
     @Test
-    public void testFeetEquality_SameValue() {
+    void testEquality_FeetToFeet_SameValue() {
 
         assertTrue(
-                Qunatity_Measurement_App.checkFeetEquality(1.0, 1.0));
+                Qunatity_Measurement_App.checkEquality(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET,
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET
+                )
+        );
     }
 
     @Test
-    public void testFeetEquality_DifferentValue() {
-
-        assertFalse(
-                Qunatity_Measurement_App.checkFeetEquality(1.0, 2.0));
-    }
-
-    @Test
-    public void testInchesEquality_SameValue() {
+    void testEquality_InchToInch_SameValue() {
 
         assertTrue(
-                Qunatity_Measurement_App.checkInchesEquality(1.0, 1.0));
+                Qunatity_Measurement_App.checkEquality(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH,
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH
+                )
+        );
     }
 
     @Test
-    public void testInchesEquality_DifferentValue() {
+    void testEquality_FeetToInch_EquivalentValue() {
+
+        assertTrue(
+                Qunatity_Measurement_App.checkEquality(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET,
+                        12.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH
+                )
+        );
+    }
+
+    @Test
+    void testEquality_InchToFeet_EquivalentValue() {
+
+        assertTrue(
+                Qunatity_Measurement_App.checkEquality(
+                        12.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH,
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET
+                )
+        );
+    }
+
+    @Test
+    void testEquality_FeetToFeet_DifferentValue() {
 
         assertFalse(
-                Qunatity_Measurement_App.checkInchesEquality(1.0, 2.0));
+                Qunatity_Measurement_App.checkEquality(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET,
+                        2.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET
+                )
+        );
     }
 
     @Test
-    public void testEquality_NullComparison() {
+    void testEquality_InchToInch_DifferentValue() {
 
-        Qunatity_Measurement_App.Feet f1 =
-                new Qunatity_Measurement_App.Feet(1.0);
-
-        assertFalse(f1.equals(null));
+        assertFalse(
+                Qunatity_Measurement_App.checkEquality(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH,
+                        2.0,
+                        Qunatity_Measurement_App.LengthUnit.INCH
+                )
+        );
     }
 
     @Test
-    public void testEquality_NonNumericInput() {
+    void testEquality_SameReference() {
 
-        Qunatity_Measurement_App.Inches i1 = new Qunatity_Measurement_App.Inches(1.0);
+        Qunatity_Measurement_App.QuantityLength q =
+                new Qunatity_Measurement_App.QuantityLength(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET
+                );
 
-        assertFalse(i1.equals("abc"));
+        assertTrue(q.equals(q));
     }
 
     @Test
-    public void testEquality_SameReference() {
+    void testEquality_NullComparison() {
 
-        Qunatity_Measurement_App.Feet f1 = new Qunatity_Measurement_App.Feet(1.0);
+        Qunatity_Measurement_App.QuantityLength q =
+                new Qunatity_Measurement_App.QuantityLength(
+                        1.0,
+                        Qunatity_Measurement_App.LengthUnit.FEET
+                );
 
-        assertTrue(f1.equals(f1));
+        assertFalse(q.equals(null));
+    }
+
+    @Test
+    void testEquality_NullUnit() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new Qunatity_Measurement_App.QuantityLength(
+                        1.0,
+                        null
+                )
+        );
     }
 }
