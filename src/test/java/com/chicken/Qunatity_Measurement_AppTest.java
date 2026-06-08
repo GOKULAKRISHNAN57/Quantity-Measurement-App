@@ -7,6 +7,157 @@ import static org.junit.jupiter.api.Assertions.*;
 class QuantityMeasurementAppTest {
 
     @Test
+    void testConversion_FeetToInches() {
+
+        assertEquals(
+                12.0,
+                Quantity_Measurement_App.convert(
+                        1.0,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_InchesToFeet() {
+
+        assertEquals(
+                2.0,
+                Quantity_Measurement_App.convert(
+                        24.0,
+                        LengthUnit.INCH,
+                        LengthUnit.FEET),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_YardsToInches() {
+
+        assertEquals(
+                36.0,
+                Quantity_Measurement_App.convert(
+                        1.0,
+                        LengthUnit.YARD,
+                        LengthUnit.INCH),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_InchesToYards() {
+
+        assertEquals(
+                2.0,
+                Quantity_Measurement_App.convert(
+                        72.0,
+                        LengthUnit.INCH,
+                        LengthUnit.YARD),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_CentimetersToInches() {
+
+        assertEquals(
+                1.0,
+                Quantity_Measurement_App.convert(
+                        2.54,
+                        LengthUnit.CENTIMETER,
+                        LengthUnit.INCH),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_FeetToYard() {
+
+        assertEquals(
+                2.0,
+                Quantity_Measurement_App.convert(
+                        6.0,
+                        LengthUnit.FEET,
+                        LengthUnit.YARD),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_ZeroValue() {
+
+        assertEquals(
+                0.0,
+                Quantity_Measurement_App.convert(
+                        0.0,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_NegativeValue() {
+
+        assertEquals(
+                -12.0,
+                Quantity_Measurement_App.convert(
+                        -1.0,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH),
+                0.0001);
+    }
+
+    @Test
+    void testConversion_RoundTrip_PreservesValue() {
+
+        double original = 5.0;
+
+        double inches =
+                Quantity_Measurement_App.convert(
+                        original,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH);
+
+        double feet =
+                Quantity_Measurement_App.convert(
+                        inches,
+                        LengthUnit.INCH,
+                        LengthUnit.FEET);
+
+        assertEquals(
+                original,
+                feet,
+                0.0001);
+    }
+
+    @Test
+    void testConversion_InvalidUnit_Throws() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> Quantity_Measurement_App.convert(
+                        1.0,
+                        null,
+                        LengthUnit.FEET)
+        );
+    }
+
+    @Test
+    void testConversion_NaNOrInfinite_Throws() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> Quantity_Measurement_App.convert(
+                        Double.NaN,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH)
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> Quantity_Measurement_App.convert(
+                        Double.POSITIVE_INFINITY,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH)
+        );
+    }
+
+    @Test
     void testEquality_YardToYard_SameValue() {
 
         assertTrue(

@@ -41,6 +41,28 @@ public class Quantity_Measurement_App {
         }
     }
 
+    public static double convert(
+            double value,
+            LengthUnit source,
+            LengthUnit target) {
+
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException(
+                    "Value must be finite");
+        }
+
+        if (source == null || target == null) {
+            throw new IllegalArgumentException(
+                    "Unit cannot be null");
+        }
+
+        double valueInFeet =
+                value * source.getConversionFactor();
+
+        return valueInFeet /
+                target.getConversionFactor();
+    }
+
     public static boolean checkEquality(
             double value1,
             LengthUnit unit1,
@@ -70,6 +92,29 @@ public class Quantity_Measurement_App {
                         1.0,
                         LengthUnit.CENTIMETER,
                         0.393701,
+                        LengthUnit.INCH));
+        System.out.println(
+                convert(
+                        1.0,
+                        LengthUnit.FEET,
+                        LengthUnit.INCH));
+
+        System.out.println(
+                convert(
+                        3.0,
+                        LengthUnit.YARD,
+                        LengthUnit.FEET));
+
+        System.out.println(
+                convert(
+                        36.0,
+                        LengthUnit.INCH,
+                        LengthUnit.YARD));
+
+        System.out.println(
+                convert(
+                        1.0,
+                        LengthUnit.CENTIMETER,
                         LengthUnit.INCH));
     }
 }
