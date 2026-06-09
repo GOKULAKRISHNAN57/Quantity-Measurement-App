@@ -70,6 +70,20 @@ public class Quantity_Measurement_App {
                     this.unit
             );
         }
+        public QuantityLength add(QuantityLength other, LengthUnit targetUnit) {
+            if (other == null) {
+                throw new IllegalArgumentException( "Second operand cannot be null");
+            }
+
+            if (targetUnit == null) {
+                throw new IllegalArgumentException( "Target unit cannot be null");
+            }
+
+            double sumInFeet = this.toFeet() + other.toFeet();
+            double resultValue = sumInFeet / targetUnit.getConversionFactor();
+            return new QuantityLength(resultValue, targetUnit);
+        }
+
     }
 
     public static double convert(
@@ -111,22 +125,14 @@ public class Quantity_Measurement_App {
 
     public static void main(String[] args) {
 
-        QuantityLength feet =
-                new QuantityLength(
-                        1.0,
-                        LengthUnit.FEET);
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCH);
+        QuantityLength resultFeet = feet.add(inches, LengthUnit.FEET);
+        QuantityLength resultInches = feet.add(inches, LengthUnit.INCH);
+        QuantityLength resultYards = feet.add(inches, LengthUnit.YARD);
 
-        QuantityLength inches =
-                new QuantityLength(
-                        12.0,
-                        LengthUnit.INCH);
-
-        QuantityLength result =
-                feet.add(inches);
-
-        System.out.println(
-                result.getValue() +
-                        " " +
-                        result.getUnit());
+        System.out.println(resultFeet.getValue() + " " + resultFeet.getUnit());
+        System.out.println(resultInches.getValue() + " " + resultInches.getUnit());
+        System.out.println(resultYards.getValue() + " " + resultYards.getUnit());
     }
 }
