@@ -13,8 +13,20 @@ public class Quantity_Measurement_App {
                 throw new IllegalArgumentException("Unit cannot be null");
             }
 
+            if (!Double.isFinite(value)) {
+                throw new IllegalArgumentException("Value must be finite");
+            }
+
             this.value = value;
             this.unit = unit;
+        }
+
+        public double getValue() {
+            return value;
+        }
+
+        public LengthUnit getUnit() {
+            return unit;
         }
 
         private double toFeet() {
@@ -27,10 +39,7 @@ public class Quantity_Measurement_App {
             if (this == obj)
                 return true;
 
-            if (obj == null)
-                return false;
-
-            if (getClass() != obj.getClass())
+            if (obj == null || getClass() != obj.getClass())
                 return false;
 
             QuantityLength other = (QuantityLength) obj;
@@ -38,6 +47,28 @@ public class Quantity_Measurement_App {
             return Math.abs(
                     this.toFeet() - other.toFeet()
             ) < 0.0001;
+        }
+
+        // UC6 Addition Method
+        public QuantityLength add(QuantityLength other) {
+
+            if (other == null) {
+                throw new IllegalArgumentException(
+                        "Second operand cannot be null");
+            }
+
+            double firstInFeet = this.toFeet();
+            double secondInFeet = other.toFeet();
+
+            double sumInFeet = firstInFeet + secondInFeet;
+
+            double resultValue =
+                    sumInFeet / unit.getConversionFactor();
+
+            return new QuantityLength(
+                    resultValue,
+                    this.unit
+            );
         }
     }
 
@@ -80,41 +111,22 @@ public class Quantity_Measurement_App {
 
     public static void main(String[] args) {
 
-        System.out.println(
-                checkEquality(
+        QuantityLength feet =
+                new QuantityLength(
                         1.0,
-                        LengthUnit.YARD,
-                        3.0,
-                        LengthUnit.FEET));
+                        LengthUnit.FEET);
+
+        QuantityLength inches =
+                new QuantityLength(
+                        12.0,
+                        LengthUnit.INCH);
+
+        QuantityLength result =
+                feet.add(inches);
 
         System.out.println(
-                checkEquality(
-                        1.0,
-                        LengthUnit.CENTIMETER,
-                        0.393701,
-                        LengthUnit.INCH));
-        System.out.println(
-                convert(
-                        1.0,
-                        LengthUnit.FEET,
-                        LengthUnit.INCH));
-
-        System.out.println(
-                convert(
-                        3.0,
-                        LengthUnit.YARD,
-                        LengthUnit.FEET));
-
-        System.out.println(
-                convert(
-                        36.0,
-                        LengthUnit.INCH,
-                        LengthUnit.YARD));
-
-        System.out.println(
-                convert(
-                        1.0,
-                        LengthUnit.CENTIMETER,
-                        LengthUnit.INCH));
+                result.getValue() +
+                        " " +
+                        result.getUnit());
     }
 }
