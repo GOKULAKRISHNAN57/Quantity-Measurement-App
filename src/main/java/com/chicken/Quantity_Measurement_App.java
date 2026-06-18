@@ -57,5 +57,54 @@ public class Quantity_Measurement_App {
 
         System.out.println("1 Kg + 1000 Gram (Kg) : "
                 + oneKg.add(thousandGram, WeightUnit.KILOGRAM));
+
+        System.out.println("\n========== VOLUME ==========");
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1.0, VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> millilitre =
+                new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> gallon =
+                new Quantity<>(1.0, VolumeUnit.GALLON);
+
+        System.out.println(
+                "1 Litre == 1000 Millilitres : "
+                        + litre.equals(millilitre)
+        );
+
+        System.out.println(
+                "1 Gallon to Litres : "
+                        + gallon.convertTo(VolumeUnit.LITRE)
+        );
+
+        System.out.println(
+                "1 Litre + 1000 Millilitres (Litre) : "
+                        + litre.add(
+                        millilitre,
+                        VolumeUnit.LITRE)
+        );
+
+        System.out.println(
+                "1 Litre + 1000 Millilitres (Millilitre) : "
+                        + litre.add(
+                        millilitre,
+                        VolumeUnit.MILLILITRE)
+        );
+
+        System.out.println(
+                "Volume vs Length : "
+                        + litre.equals(
+                        new Quantity<>(1.0,
+                                LengthUnit.FEET))
+        );
+
+        System.out.println(
+                "Volume vs Weight : "
+                        + litre.equals(
+                        new Quantity<>(1.0,
+                                WeightUnit.KILOGRAM))
+        );
     }
 }

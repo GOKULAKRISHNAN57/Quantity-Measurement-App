@@ -429,4 +429,148 @@ class QuantityMeasurementAppTest {
 
         assertFalse(quantity.equals(null));
     }
+
+    @Test
+    void testEquality_LitreToLitre() {
+        Quantity<VolumeUnit> q1 =
+                new Quantity<>(1.0, VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> q2 =
+                new Quantity<>(1.0, VolumeUnit.LITRE);
+
+        assertEquals(q1, q2);
+    }
+
+    @Test
+    void testEquality_LitreToMillilitre() {
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1.0, VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> ml =
+                new Quantity<>(1000.0,
+                        VolumeUnit.MILLILITRE);
+
+        assertEquals(litre, ml);
+    }
+
+    @Test
+    void testEquality_GallonToLitre() {
+
+        Quantity<VolumeUnit> gallon =
+                new Quantity<>(1.0,
+                        VolumeUnit.GALLON);
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(3.78541,
+                        VolumeUnit.LITRE);
+
+        assertEquals(gallon, litre);
+    }
+
+    @Test
+    void testConversion_LitreToMillilitre() {
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1.0,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> result =
+                litre.convertTo(
+                        VolumeUnit.MILLILITRE);
+
+        assertEquals(
+                new Quantity<>(1000.0,
+                        VolumeUnit.MILLILITRE),
+                result);
+    }
+
+    @Test
+    void testConversion_GallonToLitre() {
+
+        Quantity<VolumeUnit> gallon =
+                new Quantity<>(1.0,
+                        VolumeUnit.GALLON);
+
+        Quantity<VolumeUnit> result =
+                gallon.convertTo(
+                        VolumeUnit.LITRE);
+
+        assertEquals(
+                new Quantity<>(3.78541,
+                        VolumeUnit.LITRE),
+                result);
+    }
+
+    @Test
+    void testAddition_LitrePlusMillilitre() {
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1.0,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> ml =
+                new Quantity<>(1000.0,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> result =
+                litre.add(
+                        ml,
+                        VolumeUnit.LITRE);
+
+        assertEquals(
+                new Quantity<>(2.0,
+                        VolumeUnit.LITRE),
+                result);
+    }
+
+    @Test
+    void testAddition_GallonPlusLitre() {
+
+        Quantity<VolumeUnit> gallon =
+                new Quantity<>(1.0,
+                        VolumeUnit.GALLON);
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(3.78541,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> result =
+                gallon.add(
+                        litre,
+                        VolumeUnit.GALLON);
+
+        assertEquals(
+                new Quantity<>(2.0,
+                        VolumeUnit.GALLON),
+                result);
+    }
+
+    @Test
+    void testVolumeVsLength() {
+
+        Quantity<VolumeUnit> volume =
+                new Quantity<>(1.0,
+                        VolumeUnit.LITRE);
+
+        Quantity<LengthUnit> length =
+                new Quantity<>(1.0,
+                        LengthUnit.FEET);
+
+        assertNotEquals(volume, length);
+    }
+
+    @Test
+    void testVolumeVsWeight() {
+
+        Quantity<VolumeUnit> volume =
+                new Quantity<>(1.0,
+                        VolumeUnit.LITRE);
+
+        Quantity<WeightUnit> weight =
+                new Quantity<>(1.0,
+                        WeightUnit.KILOGRAM);
+
+        assertNotEquals(volume, weight);
+    }
 }
