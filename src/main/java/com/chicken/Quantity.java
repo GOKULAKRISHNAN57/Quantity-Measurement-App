@@ -21,6 +21,59 @@ public class Quantity<U extends IMeasurable> {
         this.unit = unit;
     }
 
+    public Quantity<U> add(Quantity<U> other) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
+        return add(other, this.unit);
+    }
+
+    public Quantity<U> subtract(Quantity<U> other) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
+        return subtract(other, this.unit);
+    }
+
+    public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
+        }
+
+        double totalBase =
+                this.getValueInBaseUnit()
+                        - other.getValueInBaseUnit();
+
+        double result =
+                targetUnit.convertFromBaseUnit(totalBase);
+
+        return new Quantity<>(result, targetUnit);
+    }
+
+    public double divide(Quantity<U> other) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
+        double divisor = other.getValueInBaseUnit();
+
+        if (Math.abs(divisor) < EPSILON) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+
+        return this.getValueInBaseUnit() / divisor;
+    }
+
     public double getValue() {
         return value;
     }
@@ -61,13 +114,21 @@ public class Quantity<U extends IMeasurable> {
 
     public Quantity<U> add(Quantity<U> other, U targetUnit) {
 
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
         if (targetUnit == null) {
             throw new IllegalArgumentException("Unit cannot be null");
         }
 
-        double totalBase = this.getValueInBaseUnit()
-                + other.getValueInBaseUnit();
-        double result = targetUnit.convertFromBaseUnit(totalBase);
+        double totalBase =
+                this.getValueInBaseUnit()
+                        + other.getValueInBaseUnit();
+
+        double result =
+                targetUnit.convertFromBaseUnit(totalBase);
+
         return new Quantity<>(result, targetUnit);
     }
 
