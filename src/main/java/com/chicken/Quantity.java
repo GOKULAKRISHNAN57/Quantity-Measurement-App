@@ -21,49 +21,23 @@ public class Quantity<U extends IMeasurable> {
         this.unit = unit;
     }
 
-    public Quantity<U> add(Quantity<U> other) {
+    private void validateArithmeticOperands(Quantity<U> other) {
 
         if (other == null) {
             throw new IllegalArgumentException("Quantity cannot be null");
         }
+    }
 
+    public Quantity<U> add(Quantity<U> other) {
+        validateArithmeticOperands(other);
         return add(other, this.unit);
     }
-
-    public Quantity<U> subtract(Quantity<U> other) {
-
-        if (other == null) {
-            throw new IllegalArgumentException("Quantity cannot be null");
-        }
-
+    public Quantity<U> subtract(Quantity<U> other, U unit) {
+        validateArithmeticOperands(other);
         return subtract(other, this.unit);
     }
-
-    public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
-
-        if (other == null) {
-            throw new IllegalArgumentException("Quantity cannot be null");
-        }
-
-        if (targetUnit == null) {
-            throw new IllegalArgumentException("Unit cannot be null");
-        }
-
-        double totalBase =
-                this.getValueInBaseUnit()
-                        - other.getValueInBaseUnit();
-
-        double result =
-                targetUnit.convertFromBaseUnit(totalBase);
-
-        return new Quantity<>(result, targetUnit);
-    }
-
     public double divide(Quantity<U> other) {
-
-        if (other == null) {
-            throw new IllegalArgumentException("Quantity cannot be null");
-        }
+        validateArithmeticOperands(other);
 
         double divisor = other.getValueInBaseUnit();
 
@@ -73,6 +47,7 @@ public class Quantity<U extends IMeasurable> {
 
         return this.getValueInBaseUnit() / divisor;
     }
+
 
     public double getValue() {
         return value;
