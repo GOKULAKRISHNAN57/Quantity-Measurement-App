@@ -1,6 +1,6 @@
 package com.chicken;
 
-public enum WeightUnit {
+public enum WeightUnit implements IMeasurable{
 
     KILOGRAM(1.0),
     GRAM(0.001),
@@ -10,6 +10,11 @@ public enum WeightUnit {
 
     WeightUnit(double conversionFactor) {
         this.conversionFactor = conversionFactor;
+    }
+
+    @Override
+    public String getUnitName() {
+        return name();
     }
 
     public double getConversionFactor() {

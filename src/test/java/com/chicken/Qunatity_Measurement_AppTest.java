@@ -9,15 +9,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_Feet() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength inches =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inches =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 feet.add(inches, LengthUnit.FEET);
 
         assertEquals(2.0, result.getValue(), 0.0001);
@@ -27,15 +25,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_Inches() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength inches =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inches =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 feet.add(inches, LengthUnit.INCHES);
 
         assertEquals(24.0, result.getValue(), 0.0001);
@@ -45,15 +41,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_Yards() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength inches =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inches =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 feet.add(inches, LengthUnit.YARD);
 
         assertEquals(0.6667, result.getValue(), 0.001);
@@ -63,15 +57,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_Centimeters() {
 
-        Quantity_Measurement_App.QuantityLength inch1 =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inch1 =
+                new Quantity<>(1.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength inch2 =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inch2 =
+                new Quantity<>(1.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 inch1.add(inch2, LengthUnit.CENTIMETER);
 
         assertEquals(5.08, result.getValue(), 0.01);
@@ -81,15 +73,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_SameAsFirstOperand() {
 
-        Quantity_Measurement_App.QuantityLength yards =
-                new Quantity_Measurement_App.QuantityLength(
-                        2.0, LengthUnit.YARD);
+        Quantity<LengthUnit> yards =
+                new Quantity<>(2.0, LengthUnit.YARD);
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        3.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(3.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 yards.add(feet, LengthUnit.YARD);
 
         assertEquals(3.0, result.getValue(), 0.0001);
@@ -98,15 +88,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_SameAsSecondOperand() {
 
-        Quantity_Measurement_App.QuantityLength yards =
-                new Quantity_Measurement_App.QuantityLength(
-                        2.0, LengthUnit.YARD);
+        Quantity<LengthUnit> yards =
+                new Quantity<>(2.0, LengthUnit.YARD);
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        3.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(3.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 yards.add(feet, LengthUnit.FEET);
 
         assertEquals(9.0, result.getValue(), 0.0001);
@@ -115,38 +103,31 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_Commutativity() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength inches =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inches =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result1 =
+        Quantity<LengthUnit> result1 =
                 feet.add(inches, LengthUnit.YARD);
 
-        Quantity_Measurement_App.QuantityLength result2 =
+        Quantity<LengthUnit> result2 =
                 inches.add(feet, LengthUnit.YARD);
 
-        assertEquals(
-                result1.getValue(),
-                result2.getValue(),
-                0.0001);
+        assertEquals(result1.getValue(), result2.getValue(), 0.0001);
     }
 
     @Test
     void testAddition_ExplicitTargetUnit_WithZero() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        5.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(5.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength zero =
-                new Quantity_Measurement_App.QuantityLength(
-                        0.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> zero =
+                new Quantity<>(0.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 feet.add(zero, LengthUnit.YARD);
 
         assertEquals(1.6667, result.getValue(), 0.001);
@@ -155,15 +136,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_NegativeValues() {
 
-        Quantity_Measurement_App.QuantityLength first =
-                new Quantity_Measurement_App.QuantityLength(
-                        5.0, LengthUnit.FEET);
+        Quantity<LengthUnit> first =
+                new Quantity<>(5.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength second =
-                new Quantity_Measurement_App.QuantityLength(
-                        -2.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second =
+                new Quantity<>(-2.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 first.add(second, LengthUnit.INCHES);
 
         assertEquals(36.0, result.getValue(), 0.0001);
@@ -172,13 +151,11 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_NullTargetUnit() {
 
-        Quantity_Measurement_App.QuantityLength feet =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength inches =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> inches =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
         assertThrows(
                 IllegalArgumentException.class,
@@ -189,15 +166,13 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_LargeToSmallScale() {
 
-        Quantity_Measurement_App.QuantityLength first =
-                new Quantity_Measurement_App.QuantityLength(
-                        1000.0, LengthUnit.FEET);
+        Quantity<LengthUnit> first =
+                new Quantity<>(1000.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength second =
-                new Quantity_Measurement_App.QuantityLength(
-                        500.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second =
+                new Quantity<>(500.0, LengthUnit.FEET);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 first.add(second, LengthUnit.INCHES);
 
         assertEquals(18000.0, result.getValue(), 0.0001);
@@ -206,20 +181,17 @@ class QuantityMeasurementAppTest {
     @Test
     void testAddition_ExplicitTargetUnit_SmallToLargeScale() {
 
-        Quantity_Measurement_App.QuantityLength first =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> first =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength second =
-                new Quantity_Measurement_App.QuantityLength(
-                        12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> second =
+                new Quantity<>(12.0, LengthUnit.INCHES);
 
-        Quantity_Measurement_App.QuantityLength result =
+        Quantity<LengthUnit> result =
                 first.add(second, LengthUnit.YARD);
 
         assertEquals(0.6667, result.getValue(), 0.001);
     }
-
 
     @Test
     void testConversion_FeetToInches() {
@@ -227,9 +199,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 12.0,
                 Quantity_Measurement_App.convert(
-                        1.0,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES),
+                        1.0, LengthUnit.FEET, LengthUnit.INCHES),
                 0.0001);
     }
 
@@ -239,9 +209,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 2.0,
                 Quantity_Measurement_App.convert(
-                        24.0,
-                        LengthUnit.INCHES,
-                        LengthUnit.FEET),
+                        24.0, LengthUnit.INCHES, LengthUnit.FEET),
                 0.0001);
     }
 
@@ -251,9 +219,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 36.0,
                 Quantity_Measurement_App.convert(
-                        1.0,
-                        LengthUnit.YARD,
-                        LengthUnit.INCHES),
+                        1.0, LengthUnit.YARD, LengthUnit.INCHES),
                 0.0001);
     }
 
@@ -263,9 +229,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 2.0,
                 Quantity_Measurement_App.convert(
-                        72.0,
-                        LengthUnit.INCHES,
-                        LengthUnit.YARD),
+                        72.0, LengthUnit.INCHES, LengthUnit.YARD),
                 0.0001);
     }
 
@@ -275,9 +239,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 1.0,
                 Quantity_Measurement_App.convert(
-                        2.54,
-                        LengthUnit.CENTIMETER,
-                        LengthUnit.INCHES),
+                        2.54, LengthUnit.CENTIMETER, LengthUnit.INCHES),
                 0.0001);
     }
 
@@ -287,9 +249,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 2.0,
                 Quantity_Measurement_App.convert(
-                        6.0,
-                        LengthUnit.FEET,
-                        LengthUnit.YARD),
+                        6.0, LengthUnit.FEET, LengthUnit.YARD),
                 0.0001);
     }
 
@@ -299,9 +259,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 0.0,
                 Quantity_Measurement_App.convert(
-                        0.0,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES),
+                        0.0, LengthUnit.FEET, LengthUnit.INCHES),
                 0.0001);
     }
 
@@ -311,9 +269,7 @@ class QuantityMeasurementAppTest {
         assertEquals(
                 -12.0,
                 Quantity_Measurement_App.convert(
-                        -1.0,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES),
+                        -1.0, LengthUnit.FEET, LengthUnit.INCHES),
                 0.0001);
     }
 
@@ -322,22 +278,13 @@ class QuantityMeasurementAppTest {
 
         double original = 5.0;
 
-        double inches =
-                Quantity_Measurement_App.convert(
-                        original,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES);
+        double inches = Quantity_Measurement_App.convert(
+                original, LengthUnit.FEET, LengthUnit.INCHES);
 
-        double feet =
-                Quantity_Measurement_App.convert(
-                        inches,
-                        LengthUnit.INCHES,
-                        LengthUnit.FEET);
+        double feet = Quantity_Measurement_App.convert(
+                inches, LengthUnit.INCHES, LengthUnit.FEET);
 
-        assertEquals(
-                original,
-                feet,
-                0.0001);
+        assertEquals(original, feet, 0.0001);
     }
 
     @Test
@@ -346,9 +293,7 @@ class QuantityMeasurementAppTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> Quantity_Measurement_App.convert(
-                        1.0,
-                        null,
-                        LengthUnit.FEET)
+                        1.0, null, LengthUnit.FEET)
         );
     }
 
@@ -358,17 +303,13 @@ class QuantityMeasurementAppTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> Quantity_Measurement_App.convert(
-                        Double.NaN,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES)
+                        Double.NaN, LengthUnit.FEET, LengthUnit.INCHES)
         );
 
         assertThrows(
                 IllegalArgumentException.class,
                 () -> Quantity_Measurement_App.convert(
-                        Double.POSITIVE_INFINITY,
-                        LengthUnit.FEET,
-                        LengthUnit.INCHES)
+                        Double.POSITIVE_INFINITY, LengthUnit.FEET, LengthUnit.INCHES)
         );
     }
 
@@ -377,11 +318,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.YARD,
-                        1.0,
-                        LengthUnit.YARD
-                )
+                        1.0, LengthUnit.YARD,
+                        1.0, LengthUnit.YARD)
         );
     }
 
@@ -390,11 +328,8 @@ class QuantityMeasurementAppTest {
 
         assertFalse(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.YARD,
-                        2.0,
-                        LengthUnit.YARD
-                )
+                        1.0, LengthUnit.YARD,
+                        2.0, LengthUnit.YARD)
         );
     }
 
@@ -403,11 +338,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.YARD,
-                        3.0,
-                        LengthUnit.FEET
-                )
+                        1.0, LengthUnit.YARD,
+                        3.0, LengthUnit.FEET)
         );
     }
 
@@ -416,11 +348,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        3.0,
-                        LengthUnit.FEET,
-                        1.0,
-                        LengthUnit.YARD
-                )
+                        3.0, LengthUnit.FEET,
+                        1.0, LengthUnit.YARD)
         );
     }
 
@@ -429,11 +358,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.YARD,
-                        36.0,
-                        LengthUnit.INCHES
-                )
+                        1.0, LengthUnit.YARD,
+                        36.0, LengthUnit.INCHES)
         );
     }
 
@@ -442,11 +368,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        36.0,
-                        LengthUnit.INCHES,
-                        1.0,
-                        LengthUnit.YARD
-                )
+                        36.0, LengthUnit.INCHES,
+                        1.0, LengthUnit.YARD)
         );
     }
 
@@ -455,11 +378,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        2.0,
-                        LengthUnit.CENTIMETER,
-                        2.0,
-                        LengthUnit.CENTIMETER
-                )
+                        2.0, LengthUnit.CENTIMETER,
+                        2.0, LengthUnit.CENTIMETER)
         );
     }
 
@@ -468,11 +388,8 @@ class QuantityMeasurementAppTest {
 
         assertTrue(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.CENTIMETER,
-                        0.393701,
-                        LengthUnit.INCHES
-                )
+                        1.0, LengthUnit.CENTIMETER,
+                        0.393701, LengthUnit.INCHES)
         );
     }
 
@@ -481,11 +398,8 @@ class QuantityMeasurementAppTest {
 
         assertFalse(
                 Quantity_Measurement_App.checkEquality(
-                        1.0,
-                        LengthUnit.CENTIMETER,
-                        1.0,
-                        LengthUnit.FEET
-                )
+                        1.0, LengthUnit.CENTIMETER,
+                        1.0, LengthUnit.FEET)
         );
     }
 
@@ -494,21 +408,15 @@ class QuantityMeasurementAppTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new Quantity_Measurement_App.QuantityLength(
-                        1.0,
-                        null
-                )
+                () -> new Quantity<>(1.0, null)
         );
     }
 
     @Test
     void testEquality_SameReference() {
 
-        Quantity_Measurement_App.QuantityLength quantity =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0,
-                        LengthUnit.YARD
-                );
+        Quantity<LengthUnit> quantity =
+                new Quantity<>(1.0, LengthUnit.YARD);
 
         assertTrue(quantity.equals(quantity));
     }
@@ -516,11 +424,8 @@ class QuantityMeasurementAppTest {
     @Test
     void testEquality_NullComparison() {
 
-        Quantity_Measurement_App.QuantityLength quantity =
-                new Quantity_Measurement_App.QuantityLength(
-                        1.0,
-                        LengthUnit.CENTIMETER
-                );
+        Quantity<LengthUnit> quantity =
+                new Quantity<>(1.0, LengthUnit.CENTIMETER);
 
         assertFalse(quantity.equals(null));
     }

@@ -1,6 +1,6 @@
 package com.chicken;
 
-public enum LengthUnit {
+public enum LengthUnit implements IMeasurable{
 
     FEET(1.0),
     INCHES(1.0 / 12.0),
@@ -11,6 +11,11 @@ public enum LengthUnit {
 
     LengthUnit(double conversionFactor) {
         this.conversionFactor = conversionFactor;
+    }
+
+    @Override
+    public String getUnitName() {
+        return name();
     }
 
     public double getConversionFactor() {
