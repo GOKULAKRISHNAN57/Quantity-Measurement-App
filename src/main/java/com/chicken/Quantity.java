@@ -18,63 +18,90 @@ public class Quantity<U extends IMeasurable> {
         }
 
         this.value = value;
-        this.unit = unit;
+        this.unit  = unit;
     }
 
-    private void validateArithmeticOperands(Quantity<U> other) {
+    // ── Getters ───────────────────────────────────────────────────────────────
 
-        if (other == null) {
-            throw new IllegalArgumentException("Quantity cannot be null");
-        }
-    }
+    public double getValue() { return value; }
 
-    public Quantity<U> add(Quantity<U> other) {
-        validateArithmeticOperands(other);
-        return add(other, this.unit);
-    }
-    public Quantity<U> subtract(Quantity<U> other, U unit) {
-        validateArithmeticOperands(other);
-        return subtract(other, this.unit);
-    }
-    public double divide(Quantity<U> other) {
-        validateArithmeticOperands(other);
+    public U getUnit() { return unit; }
 
-        double divisor = other.getValueInBaseUnit();
-
-        if (Math.abs(divisor) < EPSILON) {
-            throw new ArithmeticException("Cannot divide by zero");
-        }
-
-        return this.getValueInBaseUnit() / divisor;
-    }
-
-
-    public double getValue() {
-        return value;
-    }
-
-    public U getUnit() {
-        return unit;
-    }
+    // ── Internal helpers ──────────────────────────────────────────────────────
 
     private double getValueInBaseUnit() {
         return unit.convertToBaseUnit(value);
     }
 
-    @Override
-    public boolean equals(Object obj) {
-
-        if (this == obj) return true;
-
-        if (!(obj instanceof Quantity<?> other)) return false;
-
-        // Prevent cross-category comparison (e.g. LengthUnit vs WeightUnit)
-        if (this.unit.getClass() != other.unit.getClass()) return false;
-
-        return Math.abs(
-                this.getValueInBaseUnit() - other.getValueInBaseUnit()
-        ) < EPSILON;
+    private void validateArithmeticOperands(Quantity<U> other, String operation) {
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+        // Delegate to the unit; TemperatureUnit will throw here
+        this.unit.validateOperationSupport(operation);
     }
+
+    // ── Arithmetic ────────────────────────────────────────────────────────────
+
+    public Quantity<U> add(Quantity<U> other) {
+        validateArithmeticOperands(other, "addition");
+        return add(other, this.unit);
+    }
+
+    public Quantity<U> add(Quantity<U> other, U targetUnit) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
+        }
+
+        // Validate BEFORE computing (catches temperature)
+        this.unit.validateOperationSupport("addition");
+
+        double totalBase = this.getValueInBaseUnit() + other.getValueInBaseUnit();
+        double result    = targetUnit.convertFromBaseUnit(totalBase);
+        return new Quantity<>(result, targetUnit);
+    }
+
+    public Quantity<U> subtract(Quantity<U> other) {
+        validateArithmeticOperands(other, "subtraction");
+        return subtract(other, this.unit);
+    }
+
+    public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
+        }
+
+        this.unit.validateOperationSupport("subtraction");
+
+        double diffBase = this.getValueInBaseUnit() - other.getValueInBaseUnit();
+        double result   = targetUnit.convertFromBaseUnit(diffBase);
+        return new Quantity<>(result, targetUnit);
+    }
+
+    public double divide(Quantity<U> other) {
+
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
+
+        this.unit.validateOperationSupport("division");
+
+        double divisor = other.getValueInBaseUnit();
+        if (Math.abs(divisor) < EPSILON) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return this.getValueInBaseUnit() / divisor;
+    }
+
+    // ── Conversion ────────────────────────────────────────────────────────────
 
     public Quantity<U> convertTo(U targetUnit) {
 
@@ -87,24 +114,35 @@ public class Quantity<U extends IMeasurable> {
         return new Quantity<>(converted, targetUnit);
     }
 
-    public Quantity<U> add(Quantity<U> other, U targetUnit) {
+    // ── Equality ──────────────────────────────────────────────────────────────
 
-        if (other == null) {
-            throw new IllegalArgumentException("Quantity cannot be null");
-        }
+    @Override
+    public boolean equals(Object obj) {
 
-        if (targetUnit == null) {
-            throw new IllegalArgumentException("Unit cannot be null");
-        }
+        if (this == obj) return true;
+        if (!(obj instanceof Quantity<?> other)) return false;
 
-        double totalBase =
-                this.getValueInBaseUnit()
-                        + other.getValueInBaseUnit();
+        // Prevent cross-category comparison (LengthUnit vs WeightUnit, etc.)
+        // Use getDeclaringClass() so that enum constants with anonymous bodies
+        // (e.g. TemperatureUnit.CELSIUS, FAHRENHEIT, KELVIN) are treated as the
+        // same category rather than being rejected as different anonymous subclasses.
+        Class<?> thisCategory  = this.unit  instanceof Enum<?>
+                ? ((Enum<?>) this.unit).getDeclaringClass()
+                : this.unit.getClass();
+        Class<?> otherCategory = other.unit instanceof Enum<?>
+                ? ((Enum<?>) other.unit).getDeclaringClass()
+                : other.unit.getClass();
 
-        double result =
-                targetUnit.convertFromBaseUnit(totalBase);
+        if (thisCategory != otherCategory) return false;
 
-        return new Quantity<>(result, targetUnit);
+        return Math.abs(
+                this.getValueInBaseUnit() - other.getValueInBaseUnit()
+        ) < EPSILON;
+    }
+
+    @Override
+    public int hashCode() {
+        return Double.hashCode(Math.round(getValueInBaseUnit() / EPSILON) * EPSILON);
     }
 
     @Override
